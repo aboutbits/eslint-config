@@ -6,6 +6,7 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import unusedImports from 'eslint-plugin-unused-imports'
 import globals from 'globals'
 import { configs as tseslintConfigs } from 'typescript-eslint'
+import type { ESLint } from 'eslint'
 
 export default defineConfig([
   {
@@ -127,7 +128,7 @@ export default defineConfig([
   {
     files: ['**/*.json'],
     ignores: ['package-lock.json'],
-    plugins: { json },
+    plugins: { json: json as unknown as ESLint.Plugin },
     language: 'json/json',
     extends: [eslintPluginPrettierRecommended, json.configs.recommended],
   },

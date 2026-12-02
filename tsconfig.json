@@ -1,0 +1,12 @@
+{
+  "extends": "@aboutbits/ts-config",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "skipLibCheck": true,
+    "erasableSyntaxOnly": true,
+    "types": ["node"]
+  },
+  "exclude": ["node_modules", "dist"],
+  "include": ["**/*.ts", "**/*.js", "**/*.json"]
+}

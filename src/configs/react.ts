@@ -1,7 +1,14 @@
 import { defineConfig } from 'eslint/config'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactPlugin from 'eslint-plugin-react'
-import reactHooks from 'eslint-plugin-react-hooks'
+import reactHooksModule from 'eslint-plugin-react-hooks'
+import type { Linter } from 'eslint'
+
+// The package's index.d.ts re-exports its typings with `export *`, which drops
+// the default export, so the plugin object is typed by hand here.
+const reactHooks = reactHooksModule as unknown as {
+  configs: Record<'recommended-latest', Linter.Config>
+}
 
 export default defineConfig([
   {
@@ -14,8 +21,8 @@ export default defineConfig([
     },
     files: ['**/*.{js,cjs,mjs,jsx,ts,tsx}'],
     extends: [
-      reactPlugin.configs.flat.recommended,
-      reactPlugin.configs.flat['jsx-runtime'],
+      reactPlugin.configs.flat.recommended as Linter.Config,
+      reactPlugin.configs.flat['jsx-runtime'] as Linter.Config,
       reactHooks.configs['recommended-latest'],
       jsxA11y.flatConfigs.strict,
     ],

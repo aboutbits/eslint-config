@@ -26,7 +26,10 @@ This package targets **ESLint 9 (flat config)** and ships a set of composable pr
 
 ## Requirements
 
+- **Node.js** `^26`
 - **ESLint** `^9` (flat config, i.e. an `eslint.config.js` file)
+
+The package is ESM-only. Load it from an ES module config: `eslint.config.js` in a package with `"type": "module"`, or `eslint.config.mjs`.
 
 ## Installation
 
@@ -217,6 +220,8 @@ npm i -D eslint-plugin-storybook
 The `formatjs` preset enforces our message conventions and additionally sorts the keys of translation files under any `translations/` directory (`**/translations/*.json`).
 
 ## Build & Publish
+
+The presets are written in TypeScript in `src/configs` and built to `dist` with [tsdown](https://tsdown.dev) (`npm run build`, which also runs on `npm install`). `npm run checks` runs lint and typecheck.
 
 To build and publish the package, visit the GitHub Actions page of the repository.
 

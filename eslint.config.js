@@ -1,9 +1,17 @@
 import { defineConfig } from 'eslint/config'
-import ts from './configs/ts.js'
+// Node strips the types of the TypeScript source, so linting needs no build
+import ts from './src/configs/ts.ts'
 
 export default defineConfig([
   ts,
   {
-    ignores: ['node_modules'],
+    languageOptions: {
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  {
+    ignores: ['node_modules', 'dist'],
   },
 ])

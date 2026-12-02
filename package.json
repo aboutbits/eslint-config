@@ -27,31 +27,32 @@
   "type": "module",
   "prettier": "@aboutbits/prettier-config",
   "files": [
-    "configs/formatjs.js",
-    "configs/jest.js",
-    "configs/next.js",
-    "configs/react.js",
-    "configs/storybook.js",
-    "configs/tailwind.js",
-    "configs/ts.js",
+    "dist",
     "readme.md"
   ],
   "exports": {
-    "./configs/formatjs": "./configs/formatjs.js",
-    "./configs/jest": "./configs/jest.js",
-    "./configs/next": "./configs/next.js",
-    "./configs/react": "./configs/react.js",
-    "./configs/tailwind": "./configs/tailwind.js",
-    "./configs/ts": "./configs/ts.js",
-    "./configs/storybook": "./configs/storybook.js"
+    "./configs/formatjs": "./dist/configs/formatjs.js",
+    "./configs/jest": "./dist/configs/jest.js",
+    "./configs/next": "./dist/configs/next.js",
+    "./configs/react": "./dist/configs/react.js",
+    "./configs/storybook": "./dist/configs/storybook.js",
+    "./configs/tailwind": "./dist/configs/tailwind.js",
+    "./configs/ts": "./dist/configs/ts.js",
+    "./package.json": "./package.json"
   },
   "engines": {
-    "npm": ">=10",
-    "node": ">=18"
+    "npm": ">=11",
+    "node": "^26"
   },
   "scripts": {
+    "build": "tsdown",
     "lint": "eslint --cache .",
     "lint:fix": "npm run lint -- --fix",
+    "typecheck": "tsc --noEmit",
+    "checks": "npm run lint && npm run typecheck",
+    "prepublishOnly": "npm run checks",
+    "prepare": "npm run build",
+    "preversion": "npm run checks",
     "postversion": "git push && git push --tags"
   },
   "dependencies": {
@@ -79,9 +80,14 @@
   },
   "devDependencies": {
     "@aboutbits/prettier-config": "^2.0.2",
+    "@aboutbits/ts-config": "^1.2.1",
     "@next/eslint-plugin-next": "^16.1.6",
+    "@types/node": "^26.6.11",
+    "eslint": "^9.39.5",
     "eslint-plugin-storybook": "^10.2.12",
-    "prettier": "^3.8.1"
+    "prettier": "^3.8.1",
+    "tsdown": "^0.23.8",
+    "typescript": "~6.0.3"
   },
   "peerDependencies": {
     "@next/eslint-plugin-next": "^14 || ^15 || ^16",
