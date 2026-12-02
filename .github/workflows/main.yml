@@ -26,3 +26,6 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
         shell: bash
+      - name: Test the built presets
+        run: npm run test:dist
+        shell: bash
