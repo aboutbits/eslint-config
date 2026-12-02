@@ -201,10 +201,10 @@ export default [
 
 ### Next.js
 
-Install `@next/eslint-plugin-next` as a dev dependency, matching your installed Next.js version. The preset needs Next.js 16 or newer:
+Install `@next/eslint-plugin-next` as a dev dependency, matching your installed Next.js version. The preset needs Next.js 16:
 
 ```sh
-npm i -D @next/eslint-plugin-next
+npm i -D @next/eslint-plugin-next@^16
 ```
 
 ### Storybook
