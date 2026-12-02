@@ -221,7 +221,7 @@ The `formatjs` preset enforces our message conventions and additionally sorts th
 
 ## Build & Publish
 
-The presets are written in TypeScript in `src/configs` and built to `dist` with [tsdown](https://tsdown.dev) (`npm run build`, which also runs on `npm install`). `npm run checks` runs lint and typecheck.
+The presets are written in TypeScript in `src/configs` and built to `dist` with [tsdown](https://tsdown.dev) (`npm run build`, which also runs on `npm install`). `npm run checks` runs lint, typecheck and `test:dist`, which builds the package and imports every preset through its `exports`. The build also writes the `exports` field of `package.json` from the entries in `tsdown.config.ts`, so add or rename a preset there, not in `package.json`.
 
 To build and publish the package, visit the GitHub Actions page of the repository.
 
