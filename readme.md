@@ -43,10 +43,10 @@ Unlike the previous (ESLint 8) version, you no longer need to install `@typescri
 
 Some presets rely on additional peer dependencies that you install only when you use them:
 
-| Preset      | Additional peer dependency                          |
-| ----------- | --------------------------------------------------- |
-| `next`      | `@next/eslint-plugin-next` (`^14 \|\| ^15 \|\| ^16`) |
-| `storybook` | `eslint-plugin-storybook` (`^10`)                   |
+| Preset      | Additional peer dependency         |
+| ----------- | ---------------------------------- |
+| `next`      | `@next/eslint-plugin-next` (`^16`) |
+| `storybook` | `eslint-plugin-storybook` (`^10`)  |
 
 We also recommend using our shared Prettier config — see [Prettier](#prettier).
 
@@ -201,7 +201,7 @@ export default [
 
 ### Next.js
 
-Install `@next/eslint-plugin-next` as a dev dependency, matching your installed Next.js version:
+Install `@next/eslint-plugin-next` as a dev dependency, matching your installed Next.js version. The preset needs Next.js 16 or newer:
 
 ```sh
 npm i -D @next/eslint-plugin-next
@@ -221,7 +221,7 @@ The `formatjs` preset enforces our message conventions and additionally sorts th
 
 ## Build & Publish
 
-The presets are written in TypeScript in `src/configs` and built to `dist` with [tsdown](https://tsdown.dev) (`npm run build`, which also runs on `npm install`). `npm run checks` runs lint, typecheck and `test:dist`, which builds the package and imports every preset except `next` through its `exports`. Add a new preset to the list in that script too. The build also writes the `exports` field of `package.json` from the entries in `tsdown.config.ts`, so add or rename a preset there, not in `package.json`.
+The presets are written in TypeScript in `src/configs` and built to `dist` with [tsdown](https://tsdown.dev) (`npm run build`, which also runs on `npm install`). `npm run checks` runs lint, typecheck and `test:dist`, which builds the package and imports every preset through its `exports`. Add a new preset to the list in that script too. The build also writes the `exports` field of `package.json` from the entries in `tsdown.config.ts`, so add or rename a preset there, not in `package.json`.
 
 To build and publish the package, visit the GitHub Actions page of the repository.
 
