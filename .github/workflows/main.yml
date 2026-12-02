@@ -20,6 +20,9 @@ jobs:
           node-version: ${{ matrix.node_version }}
           registry-url: 'https://npm.pkg.github.com'
           registry-token: ${{ secrets.GH_PERSONAL_ACCESS_TOKEN }}
+      - name: Check that the build left package.json unchanged
+        run: git diff --exit-code -- package.json
+        shell: bash
       - name: Lint
         run: npm run lint
         shell: bash
