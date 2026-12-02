@@ -3,6 +3,7 @@
 set -e
 set -o pipefail
 
+before=$(git diff -- package.json)
 npm run checks
-# the build writes the exports of package.json; fail when that change is not staged
-git diff --exit-code -- package.json
+# the build writes the exports of package.json; fail when it changed them
+[ "$(git diff -- package.json)" = "$before" ] || { echo 'The build changed package.json: stage it.'; exit 1; }
