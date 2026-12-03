@@ -14,6 +14,12 @@ export default defineConfig([
     languageOptions: {
       parserOptions: {
         projectService: true,
+        // A fixed root keeps typescript-eslint from guessing it from the working
+        // directory or the call stack, which fails when ESLint runs below the
+        // tsconfig.json or loads several configs in one process. It points at this
+        // preset's own folder, which holds no linted files, so it never limits the
+        // tsconfig lookup.
+        tsconfigRootDir: import.meta.dirname,
       },
       globals: {
         ...globals.browser,
