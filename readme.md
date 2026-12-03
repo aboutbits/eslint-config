@@ -41,11 +41,14 @@ npm i -D @aboutbits/eslint-config eslint prettier typescript
 
 Unlike the previous (ESLint 8) version, you no longer need to install `@typescript-eslint/*`, `eslint-plugin-import`, `eslint-plugin-react` and the rest by hand — they are bundled with this package.
 
-The `next` and `storybook` presets bundle `@next/eslint-plugin-next` (`^16`) and `eslint-plugin-storybook` (`^10`) too. If you installed either of them yourself for an earlier version of this package, uninstall it:
+The `next` and `storybook` presets are the exception: they load a plugin that this package does not install. Install it yourself when you use the preset:
 
-```sh
-npm uninstall @next/eslint-plugin-next eslint-plugin-storybook
-```
+| Preset      | Plugin to install                  |
+| ----------- | ---------------------------------- |
+| `next`      | `@next/eslint-plugin-next` (`^16`) |
+| `storybook` | `eslint-plugin-storybook` (`^10`)  |
+
+Without the plugin, importing the preset fails with `ERR_MODULE_NOT_FOUND`.
 
 We also recommend using our shared Prettier config — see [Prettier](#prettier).
 
@@ -200,11 +203,19 @@ export default [
 
 ### Next.js
 
-The preset bundles `@next/eslint-plugin-next` `^16`, so it supports Next.js 16.
+The preset needs Next.js 16. Install `@next/eslint-plugin-next` as a dev dependency:
+
+```sh
+npm i -D @next/eslint-plugin-next@^16
+```
 
 ### Storybook
 
-The preset bundles `eslint-plugin-storybook` `^10`, so it supports Storybook 10.
+The preset needs Storybook 10. Install `eslint-plugin-storybook` as a dev dependency:
+
+```sh
+npm i -D eslint-plugin-storybook@^10
+```
 
 ### FormatJS
 

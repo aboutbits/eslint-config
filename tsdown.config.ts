@@ -14,5 +14,10 @@ export default defineConfig({
   platform: 'node',
   fixedExtension: false,
   dts: true,
+  // the consumer installs these plugins for the next and storybook presets, so
+  // import them instead of bundling them as devDependencies
+  deps: {
+    neverBundle: ['@next/eslint-plugin-next', 'eslint-plugin-storybook'],
+  },
   exports: true,
 })
