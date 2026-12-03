@@ -82,6 +82,7 @@
     "@aboutbits/prettier-config": "^2.0.2",
     "@aboutbits/ts-config": "^1.2.1",
     "@next/eslint-plugin-next": "^16.1.6",
+    "@types/eslint-plugin-jsx-a11y": "^6.10.1",
     "@types/node": "^26.6.11",
     "eslint": "^9.39.5",
     "eslint-plugin-storybook": "^10.2.12",
