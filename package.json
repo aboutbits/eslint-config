@@ -42,7 +42,7 @@
   },
   "engines": {
     "npm": ">=11",
-    "node": "^26"
+    "node": ">=26"
   },
   "scripts": {
     "build": "tsdown",

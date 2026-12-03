@@ -26,7 +26,7 @@ This package targets **ESLint 9 (flat config)** and ships a set of composable pr
 
 ## Requirements
 
-- **Node.js** `^26`
+- **Node.js** `>=26`
 - **ESLint** `^9` (flat config, i.e. an `eslint.config.js` file)
 
 The package is ESM-only. Load it from an ES module config: `eslint.config.js` in a package with `"type": "module"`, or `eslint.config.mjs`.
