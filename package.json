@@ -59,6 +59,7 @@
   "dependencies": {
     "@eslint/js": "^9.39.3",
     "@eslint/json": "^1.0.1",
+    "@next/eslint-plugin-next": "^16.3.8",
     "@typescript-eslint/eslint-plugin": "^8.71.0",
     "@typescript-eslint/parser": "^8.71.0",
     "eslint-config-prettier": "^10.1.8",
@@ -74,6 +75,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^6.1.1",
     "eslint-plugin-sort-keys": "^2.3.5",
+    "eslint-plugin-storybook": "^10.6.1",
     "eslint-plugin-unused-imports": "^4.4.1",
     "globals": "^17.3.0",
     "typescript-eslint": "^8.71.0"
@@ -81,28 +83,16 @@
   "devDependencies": {
     "@aboutbits/prettier-config": "^2.0.2",
     "@aboutbits/ts-config": "^1.2.1",
-    "@next/eslint-plugin-next": "^16.1.6",
     "@types/eslint-plugin-jsx-a11y": "^6.10.1",
     "@types/node": "^26.6.11",
     "eslint": "^9.39.5",
-    "eslint-plugin-storybook": "^10.2.12",
     "prettier": "^3.8.1",
     "tsdown": "^0.23.8",
     "typescript": "~6.0.3"
   },
   "peerDependencies": {
-    "@next/eslint-plugin-next": "^16",
     "eslint": "^9",
-    "eslint-plugin-storybook": "^10",
     "prettier": "^3",
     "typescript": ">=4.9 <6.1"
-  },
-  "peerDependenciesMeta": {
-    "eslint-plugin-storybook": {
-      "optional": true
-    },
-    "@next/eslint-plugin-next": {
-      "optional": true
-    }
   }
 }
