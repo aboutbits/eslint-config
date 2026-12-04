@@ -87,7 +87,7 @@ export default [...ts]
 
 ### Type imports
 
-The `ts` preset enforces `import type` for imports used only as types (`@typescript-eslint/consistent-type-imports`). It pairs with `verbatimModuleSyntax`, which `@aboutbits/ts-config` 2 turns on, and also catches classes imported only as types, which TypeScript does not flag. When you update to this version, existing plain type imports become lint errors; `npm run lint:fix` rewrites all of them. Type annotations like `typeof import('…')` stay allowed, for Vitest's `importOriginal<typeof import('…')>()`.
+The `ts` preset enforces `import type` for imports used only as types (`@typescript-eslint/consistent-type-imports`). It pairs with `verbatimModuleSyntax`, which `@aboutbits/ts-config` 2 turns on, and also catches classes imported only as types, which TypeScript does not flag. When you update to this version, existing plain type imports become lint errors; `npm run lint:fix` rewrites all of them. Type annotations like `typeof import('…')` are errors too, except in test files (`*.test.*`, `*.spec.*`), where Vitest's partial mocks use `importOriginal<typeof import('…')>()`.
 
 ### Combining presets
 
