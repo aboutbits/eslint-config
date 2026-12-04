@@ -12,6 +12,7 @@ This package targets **ESLint 9 (flat config)** and ships a set of composable pr
   - [Presets](#presets)
   - [Basic setup](#basic-setup)
   - [Combining presets](#combining-presets)
+  - [Type imports](#type-imports)
   - [Ignoring files](#ignoring-files)
   - [Overriding rules](#overriding-rules)
 - [Scripts](#scripts)
@@ -83,6 +84,10 @@ export default [...ts]
 
 > Each preset is an array of flat-config objects, so spread it with `...`.
 > Type-aware linting is enabled automatically (via the TypeScript project service) — you do **not** need to set `parserOptions.project`.
+
+### Type imports
+
+The `ts` preset enforces `import type` for imports used only as types (`@typescript-eslint/consistent-type-imports`). It pairs with `verbatimModuleSyntax`, which `@aboutbits/ts-config` 2 turns on, and also catches classes imported only as types, which TypeScript does not flag. When you update to this version, existing plain type imports become lint errors; `npm run lint:fix` rewrites all of them. Type annotations like `typeof import('…')` are errors too, except in test files (`*.test.*`, `*.spec.*`), where Vitest's partial mocks use `importOriginal<typeof import('…')>()`.
 
 ### Combining presets
 
