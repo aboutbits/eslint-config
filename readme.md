@@ -26,7 +26,10 @@ This package targets **ESLint 9 (flat config)** and ships a set of composable pr
 
 ## Requirements
 
+- **Node.js** `>=26`
 - **ESLint** `^9` (flat config, i.e. an `eslint.config.js` file)
+
+The package is ESM-only. Load it from an ES module config: `eslint.config.js` in a package with `"type": "module"`, or `eslint.config.mjs`.
 
 ## Installation
 
@@ -38,12 +41,14 @@ npm i -D @aboutbits/eslint-config eslint prettier typescript
 
 Unlike the previous (ESLint 8) version, you no longer need to install `@typescript-eslint/*`, `eslint-plugin-import`, `eslint-plugin-react` and the rest by hand — they are bundled with this package.
 
-Some presets rely on additional peer dependencies that you install only when you use them:
+The `next` and `storybook` presets are the exception: they load a plugin that this package does not install. Install it yourself when you use the preset:
 
-| Preset      | Additional peer dependency                          |
-| ----------- | --------------------------------------------------- |
-| `next`      | `@next/eslint-plugin-next` (`^14 \|\| ^15 \|\| ^16`) |
-| `storybook` | `eslint-plugin-storybook` (`^10`)                   |
+| Preset      | Plugin to install                  |
+| ----------- | ---------------------------------- |
+| `next`      | `@next/eslint-plugin-next` (`^16`) |
+| `storybook` | `eslint-plugin-storybook` (`^10`)  |
+
+Without the plugin, importing the preset fails with `ERR_MODULE_NOT_FOUND`.
 
 We also recommend using our shared Prettier config — see [Prettier](#prettier).
 
@@ -198,18 +203,18 @@ export default [
 
 ### Next.js
 
-Install `@next/eslint-plugin-next` as a dev dependency, matching your installed Next.js version:
+The preset needs Next.js 16. Install `@next/eslint-plugin-next` as a dev dependency:
 
 ```sh
-npm i -D @next/eslint-plugin-next
+npm i -D @next/eslint-plugin-next@^16
 ```
 
 ### Storybook
 
-Install `eslint-plugin-storybook` as a dev dependency, matching your installed Storybook version:
+The preset needs Storybook 10. Install `eslint-plugin-storybook` as a dev dependency:
 
 ```sh
-npm i -D eslint-plugin-storybook
+npm i -D eslint-plugin-storybook@^10
 ```
 
 ### FormatJS
@@ -217,6 +222,8 @@ npm i -D eslint-plugin-storybook
 The `formatjs` preset enforces our message conventions and additionally sorts the keys of translation files under any `translations/` directory (`**/translations/*.json`).
 
 ## Build & Publish
+
+The presets are written in TypeScript in `src/configs` and built to `dist` with [tsdown](https://tsdown.dev) (`npm run build`, which also runs on `npm install`). `npm run checks` runs lint, typecheck and `test:dist`, which builds the package and imports every preset through its `exports`. The build also writes the `exports` field of `package.json` from the entries in `tsdown.config.ts`, so add or rename a preset there, not in `package.json`.
 
 To build and publish the package, visit the GitHub Actions page of the repository.
 

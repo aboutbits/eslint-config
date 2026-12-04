@@ -3,4 +3,6 @@
 set -e
 set -o pipefail
 
-npm run lint
+npm run checks
+# the build writes the exports of package.json; fail when the staged exports differ from them
+node --input-type=module -e "import { readFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; const built = JSON.parse(readFileSync('package.json', 'utf8')).exports; const staged = JSON.parse(execFileSync('git', ['show', ':package.json'], { encoding: 'utf8' })).exports; if (JSON.stringify(built) !== JSON.stringify(staged)) { console.error('The build changed the exports of package.json: stage package.json.'); process.exit(1) }"

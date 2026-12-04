@@ -1,6 +1,7 @@
 import { defineConfig } from 'eslint/config'
 import formatjsPlugin from 'eslint-plugin-formatjs'
 import jsonc from 'eslint-plugin-jsonc'
+import type { ESLint } from 'eslint'
 
 export default defineConfig([
   {
@@ -18,7 +19,7 @@ export default defineConfig([
   {
     files: ['**/translations/*.json'],
     language: 'json/json',
-    plugins: { jsonc },
+    plugins: { jsonc: jsonc as unknown as ESLint.Plugin },
     rules: {
       'jsonc/sort-keys': 'error',
     },
