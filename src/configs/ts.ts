@@ -45,6 +45,17 @@ export default defineConfig([
     },
     rules: {
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      // Pairs with `verbatimModuleSyntax` (on in @aboutbits/ts-config 2): it also
+      // catches classes imported only as types, which tsc does not flag.
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        {
+          prefer: 'type-imports',
+          fixStyle: 'separate-type-imports',
+          // Vitest mocks use `importOriginal<typeof import('…')>()`.
+          disallowTypeAnnotations: false,
+        },
+      ],
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
       '@typescript-eslint/restrict-template-expressions': [
         'error',
