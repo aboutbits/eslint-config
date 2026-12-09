@@ -45,6 +45,12 @@ export default defineConfig([
     },
     rules: {
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      // Pairs with `verbatimModuleSyntax` (on in @aboutbits/ts-config 2): it also
+      // catches classes imported only as types, which tsc does not flag.
+      '@typescript-eslint/consistent-type-imports': 'error',
+      // `import { type Foo }` passes the rule above, but `verbatimModuleSyntax`
+      // emits it as the side-effect import `import {} from '…'`.
+      '@typescript-eslint/no-import-type-side-effects': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
       '@typescript-eslint/restrict-template-expressions': [
         'error',
@@ -129,6 +135,17 @@ export default defineConfig([
   {
     files: ['**/*.{js,mjs,cjs,jsx}'],
     extends: [tseslintConfigs.disableTypeChecked],
+  },
+  {
+    // Vitest's partial mocks use `importOriginal<typeof import('…')>()`. The
+    // extensions stay within the first block, which registers the plugin.
+    files: ['**/*.{test,spec}.{js,mjs,cjs,ts,jsx,tsx}'],
+    rules: {
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        { disallowTypeAnnotations: false },
+      ],
+    },
   },
   {
     files: ['**/*.json'],
